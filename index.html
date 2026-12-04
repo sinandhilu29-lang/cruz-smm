@@ -25,4 +25,165 @@ main{max-width:520px;margin:0 auto;padding:1.25rem 1rem 2rem;display:grid;gap:1.
 .btn.blue{background:var(--blue);color:var(--blue-ink);width:100%}
 .btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[role=tab]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tabs{display:flex;border-bottom:1px solid var(--line);margin:-1.5rem -1.25rem 1.2rem}
-.t
+.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:1rem .5rem;font:600 1rem "Open Sans",system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.form{text-align:left;display:grid;gap:.4rem}
+.form label{font-weight:600;margin-top:.6rem}
+.form label i{color:#D64545;font-style:normal}
+.form select,.form input[type=text],.form output{display:block;width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:.75rem .9rem;min-height:3rem}
+.form select{border:2px solid var(--ink);background:var(--card)}
+.agree{display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0 .4rem;font-weight:400!important}
+.agree input{width:1.3rem;height:1.3rem;margin-top:.1rem}
+#msg{color:#D64545;margin:.2rem 0;min-height:1.4rem;font-size:.9rem}
+.list{text-align:left;margin-bottom:1.1rem}
+.list h3{margin:0 0 .4rem;font-size:1.05rem}
+.list ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.list li{display:flex;justify-content:space-between;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list b{color:var(--blue)}
+.hint{font-size:.85rem;color:var(--muted)}
+small{color:var(--muted)}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 1rem 2rem}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="logo">CRUZ SMM</div><a href="https://wa.me/79859664296" target="_blank" rel="noopener">WhatsApp</a></header>
+<main>
+<div class="card">
+<div class="ico" aria-hidden="true">↗</div>
+<h2>Welcome to CRUZ SMM</h2>
+<p class="big">Instagram growth</p>
+<p class="muted">Followers, likes and views. Safe and secure, fast delivery.</p>
+</div>
+
+<div class="card">
+<p class="muted">Need help or have a question?</p>
+<p style="margin:.7rem 0 0"><a class="btn" href="https://wa.me/79859664296" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+</div>
+
+<div class="card">
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">New Order</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2">Prices</button>
+</div>
+
+<div id="p1" role="tabpanel" aria-labelledby="t1" class="form">
+<label for="svc">Service <i>*</i></label>
+<select id="svc"></select>
+<label for="pack">Package <i>*</i></label>
+<select id="pack"></select>
+<label for="price">Price</label>
+<output id="price">₹0</output>
+<label for="desc">Description</label>
+<output id="desc"></output>
+<label for="link">Link <i>*</i></label>
+<input id="link" type="text" placeholder="Account must be public" autocomplete="off">
+<label for="qty">Quantity <i>*</i></label>
+<input id="qty" type="text" inputmode="numeric" autocomplete="off">
+<div class="hint" id="hint"></div>
+<label for="total">Total Charge</label>
+<output id="total">₹0.00</output>
+<label class="agree"><input type="checkbox" id="ok"> <span>I confirm my account or post is public.</span></label>
+<div id="msg" role="alert"></div>
+<button class="btn blue" id="go" type="button">Place order</button>
+</div>
+
+<div id="p2" role="tabpanel" aria-labelledby="t2" hidden></div>
+</div>
+</main>
+<footer>Email: <a href="mailto:shammuhammed8113@gmail.com">shammuhammed8113@gmail.com</a><br>© 2026 CRUZ SMM</footer>
+
+<script>
+const WA="79859664296";
+const D={
+"Instagram Followers":[
+{id:101,n:"Followers - Fast Delivery",r:250,min:100,max:10000000,d:"Fast delivery. Account must be public."},
+{id:4807,n:"Instagram Followers [R30] HQ Old Accounts - 20k/day - Instant",r:330.5,min:50,max:10000000,d:"Very low drop. Best in updates. No refill for big profiles. Account must be public."},
+{id:4813,n:"Instagram Followers HQ [Cancel Enable][NR] 50k/day 🚀 Cheapest [Drop 20%] old Acc",r:216.97,min:50,max:10000000,d:"Cheapest option. Account must be public."},
+{id:4792,n:"Instagram Auto refill [R30] Old Account followers 100k/day Fastest good service [Recommended]",r:424.67,min:50,max:10000000,d:"Recommended. Auto refill. Account must be public."},
+{id:4605,n:"Instagram Followers | Real Old Asian Acc - No Refill - 100K/Day | Drop Speed Low",r:179.4,min:50,max:10000000,d:"No refill. Account must be public."},
+{id:4787,n:"Instagram Followers |- 30 Days Refill -| less drop - 30K/Day",r:311.4,min:50,max:10000000,d:"30 days refill. Account must be public."},
+{id:4803,n:"Instagram Followers | No Refill | 50k/day [Quality Old Asian Acc] [Drop speed low]",r:290.31,min:50,max:10000000,d:"No refill. Account must be public."}],
+"Instagram Likes":[
+{id:201,n:"Likes - Standard",r:10,min:1000,max:10000000,d:"Fast delivery. Post must be public."},
+{id:202,n:"Likes - Bulk",r:8,min:10000,max:10000000,d:"Fast delivery. Post must be public."},
+{id:355,n:"Instagram Likes | Dp Mix Accounts | 365 Days Refill | 10K/Day",r:11.99,min:100,max:10000000,d:"365 days refill. Post must be public."},
+{id:311,n:"Instagram Likes Non Drop 80k speed /Life time Guaranteed",r:25.92,min:100,max:10000000,d:"Non drop. Lifetime guaranteed. Post must be public."},
+{id:353,n:"Instagram Likes | High Quality Old Accounts | Lifetime Refill",r:32.76,min:100,max:10000000,d:"Lifetime refill. Post must be public."},
+{id:354,n:"Instagram Likes | HQ Quality Accounts | Lifetime Refill | 50K/Day",r:41.54,min:100,max:10000000,d:"Lifetime refill. Post must be public."},
+{id:475,n:"Instagram Likes | ♻️365 Days",r:40.89,min:100,max:10000000,d:"365 days refill. Post must be public."},
+{id:386,n:"Instagram Likes [ Lifetime ] NON DROP [ Premium Quality ]",r:32.75,min:100,max:10000000,d:"Non drop. Premium quality. Post must be public."}],
+"Instagram Views":[
+{id:301,n:"Views - Standard",r:1,min:1000,max:1000000000,d:"Fast delivery. Reel or video must be public."},
+{id:302,n:"Views - Bulk",r:0.8,min:50000,max:1000000000,d:"Fast delivery. Reel or video must be public."},
+{id:303,n:"Views - Mega",r:0.3,min:200000,max:1000000000,d:"Fast delivery. Reel or video must be public."},
+{id:304,n:"Views - Million",r:0.25,min:1000000,max:1000000000,d:"Fast delivery. Reel or video must be public."},
+{id:342,n:"Instagram Views [ Fast Working ]",r:0.12,min:1000,max:1000000000,d:"Fast working. Reel or video must be public."},
+{id:231,n:"Instagram Reel Views [Speed working ]",r:0.13,min:1000,max:1000000000,d:"Reel must be public."},
+{id:331,n:"Instagram Views | SuperFast + 😍🥵 Instant View",r:0.2,min:1000,max:1000000000,d:"Super fast, instant start. Reel or video must be public."},
+{id:343,n:"Instagram Views [5-10 Seconds Watch Time] [100K/D] [Instant]",r:1.56,min:1000,max:1000000000,d:"5-10 seconds watch time. Instant start. Reel or video must be public."}],
+"Instagram Post Views":[
+{id:391,n:"Instagram Post Views | Only for Posts",r:1.37,min:100,max:10000000,d:"Only for posts. Post must be public."},
+{id:1385,n:"Instagram Views For Photos ( 🚀 2M/Day ) ( Never Stucks ) — Cancel Button Enabled ✅",r:1.42,min:100,max:10000000,d:"For photos. Cancel button enabled. Post must be public."}],
+"Instagram Dashboard Views":[
+{id:1457,n:"Instagram Views [ Max Unlimited ] | All Links | Reach + Impressions | Instant Start | 100K/Day",r:0.11,min:100,max:250000000,d:"All links. Reach and impressions. Instant start. Account must be public."},
+{id:1284,n:"Instagram Dashboard Views | Fast | High Quality | Instant Start",r:0.83,min:100,max:250000000,d:"Fast, high quality. Instant start. Account must be public."}],
+"Instagram Story Views":[
+{id:8,n:"Instagram Story Views [All Story ] INSTANT | Super Fast",r:8.48,min:100,max:10000,d:"All stories. Instant, super fast. Account must be public."}],
+"Instagram Indian Likes":[
+{id:1374,n:"Instagram Indian Likes [365 Days Refill] [100K/D] [Instant]",r:51.91,min:100,max:1000000,d:"Indian likes. 365 days refill. Instant. Post must be public."},
+{id:1372,n:"Instagram Indian Likes [No Refill] [100K/D] [Instant]",r:131.18,min:100,max:1000000,d:"Indian likes. No refill. Instant. Post must be public."},
+{id:265,n:"Instagram Like | INDIAN Profile | NEVER DROP | Max 10k | Instant | 🔥",r:154,min:100,max:10000,d:"Indian profiles. Never drop. Instant. Post must be public."},
+{id:266,n:"Instagram Likes [RAL™] [Pure Indian] [No Drop] [50-100K/D]",r:176,min:100,max:1000000,d:"Pure Indian. No drop. Post must be public."}],
+"Instagram Random Comments":[
+{id:1412,n:"Instagram Random Comments [Cheapest in market]",r:65.94,min:10,max:1000000,d:"Refill: no. Cancel: not possible. Link: post or reel link."},
+{id:304,n:"Instagram Emoji Comments",r:65.4,min:10,max:1000000,d:"Emoji comments. Post or reel link."},
+{id:387,n:"Instagram Random Comments | 100% Real Accounts | Instant Start",r:58.53,min:10,max:1000000,d:"Real accounts. Instant start. Post or reel link."}],
+"Instagram Reel/Post Share":[
+{id:423,n:"Instagram Shares (Cheapest)",r:0.05,min:100,max:100000,d:"Cheapest shares. Reel or post must be public."},
+{id:1409,n:"Instagram Share | HQ | Fast | Cheapest | Instant | 100% Working",r:0.06,min:100,max:100000,d:"HQ, fast, instant. Reel or post must be public."},
+{id:1407,n:"Instagram Share | Instant Start | 1M/Day",r:0.07,min:100,max:100000,d:"Instant start. Reel or post must be public."},
+{id:1408,n:"Instagram Share | Stable | 100% Working | Instant Start",r:0.08,min:100,max:100000,d:"Stable. Instant start. Reel or post must be public."},
+{id:12,n:"Instagram Post share",r:9,min:100,max:100000,d:"Post share. Post must be public."},
+{id:1411,n:"Instagram Post/Reel Share Superfast | Working Update",r:19.51,min:100,max:100000,d:"Superfast. Reel or post must be public."}],
+"Instagram Impressions":[
+{id:407,n:"Instagram Impressions",r:null,min:100,max:10000000,d:"Price on request. Post must be public."}],
+"Instagram Repost":[
+{id:272,n:"Instagram Repost | Worldwide",r:34.5,min:100,max:700000,d:"Worldwide. Reel or post must be public."},
+{id:1381,n:"Instagram Repost [ Worldwide ] 30 Days | Instant Start",r:48.23,min:100,max:700000,d:"Worldwide. 30 days. Instant start. Reel or post must be public."},
+{id:1309,n:"Instagram Repost + Reach [ Worldwide ] Instant Start",r:59.03,min:100,max:700000,d:"Repost plus reach. Worldwide. Instant start. Reel or post must be public."}],
+"Instagram Reel Save":[
+{id:3622,n:"Instagram Real Saves | 100K/Day",r:6.24,min:100,max:100000,d:"Real saves. Reel or post must be public."},
+{id:3831,n:"Instagram Saves Fast server 50K/Day",r:5.98,min:100,max:100000,d:"Fast server. Reel or post must be public."},
+{id:3628,n:"Instagram saves [Instant Start] All link works Real [Good Service]",r:6.51,min:100,max:100000,d:"Instant start. All links work. Reel or post must be public."},
+{id:2830,n:"Instagram Post Save | 🔥 Non Drop",r:6.13,min:100,max:100000,d:"Non drop. Post must be public."},
+{id:4256,n:"💾 Instagram Save | Cheap",r:0.28,min:100,max:100000,d:"Cheap. Reel or post must be public."},
+{id:3864,n:"Instagram Post Save [ Cancel Button - Instant ]",r:6.1,min:100,max:100000,d:"Cancel button. Instant. Post must be public."},
+{id:3621,n:"Instagram Save [100k max]100k/day [ Top Seller ]",r:12.98,min:100,max:100000,d:"Top seller. Reel or post must be public."}]
+};
+const $=id=>document.getElementById(id);
+const s=$("svc"),p=$("pack");
+const cur=()=>D[s.value][p.value];
+const pr=x=>x.r==null?"Price on request":"₹"+x.r.toFixed(2)+" per 1000";
+Object.keys(D).forEach(k=>s.add(new Option(k,k)));
+function calc(){const q=parseInt($("qty").value,10);const r=cur().r;$("total").textContent=r==null?"Price on request":"₹"+((q>0?q:0)/1000*r).toFixed(2)}
+function upd(){const x=cur();$("price").textContent=pr(x);$("desc").textContent=x.d;$("hint").textContent="Min: "+x.min+" - Max: "+x.max;calc()}
+function fill(){p.innerHTML="";D[s.value].forEach((x,i)=>p.add(new Option("ID:"+x.id+" "+x.n+" -- "+pr(x),i)));upd()}
+s.onchange=fill;p.onchange=upd;$("qty").oninput=calc;fill();
+$("go").onclick=()=>{
+const l=$("link").value.trim(),m=$("msg"),x=cur(),q=parseInt($("qty").value,10);
+if(!l){m.textContent="Please enter your link.";return}
+if(!(q>=x.min&&q<=x.max)){m.textContent="Quantity must be between "+x.min+" and "+x.max+".";return}
+if(!$("ok").checked){m.textContent="Please confirm your account or post is public.";return}
+m.textContent="";
+const t="Hi CRUZ SMM, I want to order:\nService: "+s.value+"\nPackage: ID:"+x.id+" "+x.n+"\nQuantity: "+q+"\nTotal: "+$("total").textContent+"\nLink: "+l;
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
+};
+$("p2").innerHTML=Object.keys(D).map(k=>'<div class="list"><h3>'+k+'</h3><ul>'+D[k].map(x=>'<li><span>'+x.n+'<br><small>Min '+x.min+' - Max '+x.max+'</small></span><b>'+pr(x)+'</b></li>').join("")+'</ul></div>').join("");
+const tabs=[["t1","p1"],["t2","p2"]];
+tabs.forEach(([t])=>$(t).onclick=()=>tabs.forEach(([a,b])=>{const on=a===t;$(a).setAttribute("aria-selected",on);$(b).hidden=!on}));
+</script>
+</body>
+</html>
