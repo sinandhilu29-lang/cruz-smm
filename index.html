@@ -4,95 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CRUZ SMM – Instagram growth panel</title>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF2F8;--card:#FFFFFF;--ink:#1E2A3B;--muted:#6B778C;--blue:#3566D6;--blue-ink:#FFFFFF;--green:#5FAF5B;--field:#F3F5F9;--line:#E1E6EF;--shadow:0 2px 10px rgba(30,42,59,.08);box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1624;--card:#192234;--ink:#E8EDF7;--muted:#9AA7BF;--blue:#5B8CFF;--blue-ink:#0F1624;--green:#6CC468;--field:#222D43;--line:#2C3956;--shadow:none;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1624;--card:#192234;--ink:#E8EDF7;--muted:#9AA7BF;--blue:#5B8CFF;--blue-ink:#0F1624;--green:#6CC468;--field:#222D43;--line:#2C3956;--shadow:none;color-scheme:dark}
+:root{--bg:#0E0A1A;--panel:#17112B;--panel2:#1F1838;--line:#2C2350;--ink:#F5F2FF;--muted:#9D95BD;--yellow:#FFD23F;--ink-dark:#0E0A1A;--err:#8A1020;color-scheme:dark;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Open Sans",system-ui,sans-serif}
-header{background:var(--blue);color:var(--blue-ink);padding:calc(1rem + env(safe-area-inset-top,0px)) 1.25rem 1rem;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:700;font-size:1.25rem;letter-spacing:.02em}
-header a{color:inherit;font-weight:600;text-decoration:none;font-size:.9rem}
-main{max-width:520px;margin:0 auto;padding:1.25rem 1rem 2rem;display:grid;gap:1.1rem}
-.card{background:var(--card);border-radius:10px;box-shadow:var(--shadow);padding:1.5rem 1.25rem;text-align:center}
-.ico{width:64px;height:64px;border-radius:50%;background:var(--blue);color:var(--blue-ink);display:grid;place-items:center;font-size:1.8rem;font-weight:700;margin:0 auto .9rem}
-.card h2{margin:0;font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase}
-.big{font-size:1.9rem;font-weight:600;margin:.3rem 0}
-.muted{color:var(--muted);margin:0}
-.btn{display:inline-block;border:0;cursor:pointer;font:600 1rem "Open Sans",system-ui,sans-serif;text-decoration:none;text-transform:uppercase;border-radius:6px;padding:.8rem 1.6rem;background:var(--green);color:#fff}
-.btn.blue{background:var(--blue);color:var(--blue-ink);width:100%}
-.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[role=tab]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.tabs{display:flex;border-bottom:1px solid var(--line);margin:-1.5rem -1.25rem 1.2rem}
-.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:1rem .5rem;font:600 1rem "Open Sans",system-ui,sans-serif;color:var(--muted);cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
-.form{text-align:left;display:grid;gap:.4rem}
-.form label{font-weight:600;margin-top:.6rem}
-.form label i{color:#D64545;font-style:normal}
-.form select,.form input[type=text],.form output{display:block;width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:.75rem .9rem;min-height:3rem}
-.form select{border:2px solid var(--ink);background:var(--card)}
-.agree{display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0 .4rem;font-weight:400!important}
-.agree input{width:1.3rem;height:1.3rem;margin-top:.1rem}
-#msg{color:#D64545;margin:.2rem 0;min-height:1.4rem;font-size:.9rem}
-.list{text-align:left;margin-bottom:1.1rem}
-.list h3{margin:0 0 .4rem;font-size:1.05rem}
-.list ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.list li{display:flex;justify-content:space-between;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
-.list li:last-child{border-bottom:0}
-.list b{color:var(--blue)}
-.hint{font-size:.85rem;color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .96rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Inter,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.3rem;letter-spacing:-.01em}
+.mark{width:38px;height:38px;border-radius:12px;background:var(--yellow);color:var(--ink-dark);display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+.navbtn{color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem;padding:.6rem 1.2rem;border:1.5px solid var(--line);border-radius:999px}
+.navbtn:hover{border-color:var(--yellow);color:var(--yellow)}
+.hero{padding:3.5rem 0 2.2rem;display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:end}
+.hero h1{margin:0;font-weight:800;font-size:clamp(2.8rem,8vw,6rem);line-height:.95;letter-spacing:-.045em}
+.hero p{margin:0 0 .4rem;color:var(--muted);font-size:1.1rem;max-width:34ch}
+.tabs{display:flex;gap:.4rem;margin:.5rem 0 2rem}
+.tabs button{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:.7rem 1.6rem;font:600 .95rem Inter,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--ink-dark)}
+.step{display:flex;align-items:center;gap:.8rem;margin:0 0 1rem;font-size:1.35rem;font-weight:700;letter-spacing:-.02em}
+.step b{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:var(--ink-dark);display:grid;place-items:center;font-size:.95rem;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.9rem;margin-bottom:2.5rem}
+.tile{--c:#FF4D8D;text-align:left;cursor:pointer;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:1.1rem 1.1rem 1rem;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;font:inherit;transition:transform .15s,background .15s}
+.tile:nth-child(4n+2){--c:#35D6E8}.tile:nth-child(4n+3){--c:#8B6BFF}.tile:nth-child(4n+4){--c:#FFD23F}
+.tile:hover{transform:translateY(-3px);background:var(--panel2)}
+.tile strong{font:700 1.08rem/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.tile span{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.8rem;color:var(--muted)}
+.tile em{font-style:normal;font-weight:600;color:var(--ink)}
+.tile[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--ink-dark)}
+.tile[aria-pressed=true] span,.tile[aria-pressed=true] em{color:var(--ink-dark)}
+#p1{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:1.5rem;align-items:start}
+.tiles-wrap{grid-column:1/-1}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:1.8rem;display:grid;gap:.45rem}
+label{font-weight:600;font-size:.86rem;margin-top:.9rem;color:var(--ink)}
+label:first-of-type{margin-top:0}
+label i{color:var(--yellow);font-style:normal}
+select,input[type=text]{display:block;width:100%;font:500 .96rem Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.85rem 1rem;min-height:3.1rem}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;padding-right:2.6rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239D95BD' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+select option{background:#17112B;color:var(--ink)}
+input::placeholder{color:#6E6690}
+select:hover,input[type=text]:hover{border-color:#4A3E7C}
+select:focus,input[type=text]:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.25)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+output{display:block}
+#desc{font-size:.9rem;color:var(--muted);padding:.8rem 1rem;border-radius:12px;background:var(--panel2);min-height:2.7rem}
+.hint{font-size:.82rem;color:var(--muted)}
+.summary{position:sticky;top:1rem;background:var(--yellow);color:var(--ink-dark);border-radius:20px;padding:1.8rem}
+.summary h2{margin:0 0 1.1rem;font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.summary dl{margin:0 0 1.1rem;display:grid;gap:.8rem}
+.summary dl div{display:flex;justify-content:space-between;gap:1rem;font-size:.88rem}
+.summary dt{opacity:.7;flex:none}
+.summary dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere;max-width:62%}
+.totalbox{border-top:2px solid var(--ink-dark);padding-top:1rem;margin-bottom:1.2rem}
+.totalbox span{display:block;font-weight:600;font-size:.82rem;opacity:.7}
+#total{font:800 2.6rem/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
+.agree{display:flex;gap:.65rem;align-items:flex-start;font-weight:500;font-size:.86rem;margin:0 0 .6rem}
+.agree input{width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--ink-dark);flex:none}
+#msg{color:var(--err);min-height:1.3rem;font-size:.86rem;margin:0 0 .4rem;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:700 1rem "Bricolage Grotesque",sans-serif;border-radius:12px;padding:1rem 1.4rem;width:100%;background:var(--ink-dark);color:#fff}
+.btn:hover{background:#241A3F}
+.btn:active{transform:translateY(1px)}
+.summary .btn:focus-visible,.summary a:focus-visible,.summary input:focus-visible{outline-color:var(--ink-dark)}
+.help{margin:1.1rem 0 0;text-align:center;font-size:.85rem}
+.help a{color:var(--ink-dark);font-weight:700;text-underline-offset:3px}
+#p2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:1.2rem;align-items:start}
+.list{background:var(--panel);border:1.5px solid var(--line);border-top:5px solid #FF4D8D;border-radius:18px;padding:1.5rem}
+.list:nth-child(4n+2){border-top-color:#35D6E8}.list:nth-child(4n+3){border-top-color:#8B6BFF}.list:nth-child(4n+4){border-top-color:#FFD23F}
+.list h3{margin:0 0 .5rem;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+.list ul{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-top:1px solid var(--line);font-size:.88rem;font-weight:500}
+.list b{white-space:nowrap;font-weight:700;color:var(--yellow)}
 small{color:var(--muted)}
 [hidden]{display:none!important}
-footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 1rem 2rem}
-footer a{color:inherit}
+footer{border-top:1px solid var(--line);margin-top:3.5rem;text-align:center;color:var(--muted);font-size:.86rem;padding:2rem 1rem}
+footer a{color:var(--ink);font-weight:600}
+@media (max-width:900px){.hero{grid-template-columns:1fr}#p1{grid-template-columns:1fr}.summary{position:static}}
+@media (max-width:520px){.wrap{padding:0 1rem}.panel,.summary{padding:1.3rem}.tiles{grid-template-columns:1fr 1fr;gap:.6rem}.tile{min-height:110px;padding:.9rem}.list li{flex-direction:column;gap:.15rem}.hero{padding-top:2rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-side{display:grid;gap:1.1rem}
+.trust{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.trust li{--c:#FF4D8D;display:grid;gap:.05rem;background:var(--panel);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:.75rem 1rem}
+.trust li:nth-child(2){--c:#35D6E8}.trust li:nth-child(3){--c:#FFD23F}
+.trust strong{font:700 .98rem "Bricolage Grotesque",sans-serif}
+.trust span{font-size:.82rem;color:var(--muted)}
+.quick{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+.quick button{font:600 .8rem Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1.5px solid var(--line);border-radius:999px;padding:.35rem .85rem;cursor:pointer}
+.quick button:hover{border-color:var(--yellow);color:var(--yellow)}
+[aria-invalid=true]{border-color:#FF6B7A!important;box-shadow:0 0 0 3px rgba(255,107,122,.2)!important}
+.search{margin-bottom:1.2rem}
+.search input{background:var(--panel);max-width:460px}
+.empty{color:var(--muted);padding:1rem 0}
+.faq{margin-top:3.5rem;max-width:760px}
+.faq details{border-top:1px solid var(--line);padding:1rem 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:700 1.02rem "Bricolage Grotesque",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--yellow);font-size:1.4rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.6rem 0 0;color:var(--muted);max-width:60ch}
+.bar{display:none}
+@media (max-width:900px){
+body{padding-bottom:5.5rem}
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:1rem;background:var(--panel2);border-top:1px solid var(--line);padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px));transition:transform .2s}
+.bar.off{transform:translateY(110%)}
+.bar small{display:block;color:var(--muted);line-height:1.1}
+.bar strong{font:800 1.4rem "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.bar .btn{width:auto;background:var(--yellow);color:var(--ink-dark);padding:.8rem 1.4rem}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">CRUZ SMM</div><a href="https://wa.me/79859664296" target="_blank" rel="noopener">WhatsApp</a></header>
-<main>
-<div class="card">
-<div class="ico" aria-hidden="true">↗</div>
-<h2>Welcome to CRUZ SMM</h2>
-<p class="big">Instagram growth</p>
-<p class="muted">Followers, likes and views. Safe and secure, fast delivery.</p>
-</div>
-
-<div class="card">
-<p class="muted">Need help or have a question?</p>
-<p style="margin:.7rem 0 0"><a class="btn" href="https://wa.me/79859664296" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
-</div>
-
-<div class="card">
+<div class="wrap">
+<nav><div class="logo"><span class="mark" aria-hidden="true">C</span>CRUZ SMM</div><a class="navbtn" href="https://wa.me/79859664296" target="_blank" rel="noopener">WhatsApp</a></nav>
+<section class="hero"><h1>Premium Instagram growth</h1><div class="hero-side"><p>Followers, likes and views. Safe and secure, fast delivery.</p>
+<ul class="trust"><li><strong>Safe and secure</strong><span>Only a public link is needed</span></li><li><strong>Fast delivery</strong><span>Instant-start options available</span></li><li><strong>Refill options</strong><span>30, 365 days and lifetime packages</span></li></ul></div></section>
 <div class="tabs" role="tablist">
-<button role="tab" id="t1" aria-selected="true" aria-controls="p1">New Order</button>
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">New order</button>
 <button role="tab" id="t2" aria-selected="false" aria-controls="p2">Prices</button>
 </div>
-
-<div id="p1" role="tabpanel" aria-labelledby="t1" class="form">
-<label for="svc">Service <i>*</i></label>
-<select id="svc"></select>
+<main>
+<div id="p1" role="tabpanel" aria-labelledby="t1">
+<div class="tiles-wrap">
+<h2 class="step"><b>1</b>Choose a service</h2>
+<div class="tiles" id="tiles"></div>
+<label for="svc" class="sr">Service</label>
+<select id="svc" class="sr"></select>
+</div>
+<div>
+<h2 class="step"><b>2</b>Add your details</h2>
+<div class="panel">
 <label for="pack">Package <i>*</i></label>
 <select id="pack"></select>
-<label for="price">Price</label>
-<output id="price">₹0</output>
-<label for="desc">Description</label>
+<label>Description</label>
 <output id="desc"></output>
 <label for="link">Link <i>*</i></label>
 <input id="link" type="text" placeholder="Account must be public" autocomplete="off">
 <label for="qty">Quantity <i>*</i></label>
 <input id="qty" type="text" inputmode="numeric" autocomplete="off">
 <div class="hint" id="hint"></div>
-<label for="total">Total Charge</label>
-<output id="total">₹0.00</output>
-<label class="agree"><input type="checkbox" id="ok"> <span>I confirm my account or post is public.</span></label>
+</div>
+</div>
+<div>
+<h2 class="step"><b>3</b>Confirm</h2>
+<aside class="summary">
+<h2>Order summary</h2>
+<dl>
+<div><dt>Service</dt><dd id="sSvc"></dd></div>
+<div><dt>Package</dt><dd id="sPack"></dd></div>
+<div><dt>Rate</dt><dd id="price">₹0</dd></div>
+<div><dt>Quantity</dt><dd id="sQty">–</dd></div>
+</dl>
+<div class="totalbox"><span>Total charge</span><output id="total">₹0.00</output></div>
+<label class="agree"><input type="checkbox" id="ok"><span>I confirm my account or post is public.</span></label>
 <div id="msg" role="alert"></div>
 <button class="btn blue" id="go" type="button">Place order</button>
+<p class="help">Questions? <a href="https://wa.me/79859664296" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+</aside>
 </div>
-
+</div>
+<div class="search" id="searchbar" hidden><label for="find" class="sr">Search prices</label><input id="find" type="text" placeholder="Search services or packages" autocomplete="off"></div>
 <div id="p2" role="tabpanel" aria-labelledby="t2" hidden></div>
-</div>
 </main>
+<section class="faq"><h2 class="step">Good to know</h2>
+<details><summary>Does my account need to be public?</summary><p>Yes. Your account, post or reel must be public so the order can be delivered.</p></details>
+<details><summary>How do I place an order?</summary><p>Choose a service and package, add your link and quantity, then tap Place order. Your order opens in WhatsApp, ready to send.</p></details>
+<details><summary>Where can I see all prices?</summary><p>Open the Prices tab for every package, with its minimum, maximum and rate per 1000.</p></details>
+<details><summary>I need help with an order.</summary><p>Message us on WhatsApp and we will help you choose the right package.</p></details>
+</section>
+</div>
+<div class="bar" id="bar"><div><small>Total</small><strong id="barTotal">₹0.00</strong></div><button class="btn" id="barGo" type="button">Review order</button></div>
 <footer>Email: <a href="mailto:shammuhammed8113@gmail.com">shammuhammed8113@gmail.com</a><br>© 2026 CRUZ SMM</footer>
 
 <script>
@@ -184,6 +272,38 @@ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
 $("p2").innerHTML=Object.keys(D).map(k=>'<div class="list"><h3>'+k+'</h3><ul>'+D[k].map(x=>'<li><span>'+x.n+'<br><small>Min '+x.min+' - Max '+x.max+'</small></span><b>'+pr(x)+'</b></li>').join("")+'</ul></div>').join("");
 const tabs=[["t1","p1"],["t2","p2"]];
 tabs.forEach(([t])=>$(t).onclick=()=>tabs.forEach(([a,b])=>{const on=a===t;$(a).setAttribute("aria-selected",on);$(b).hidden=!on}));
+</script>
+<script>
+(function(){
+const tiles=$("tiles"),q=$("qty"),bar=$("bar");
+Object.keys(D).forEach(k=>{
+const rs=D[k].map(x=>x.r).filter(r=>r!=null),from=rs.length?"from ₹"+Math.min(...rs)+" /1000":"on request";
+const b=document.createElement("button");b.type="button";b.className="tile";b.dataset.k=k;
+b.innerHTML="<strong>"+k.replace("Instagram ","")+"</strong><span>"+D[k].length+(D[k].length>1?" packages":" package")+"<em>"+from+"</em></span>";
+b.onclick=()=>{s.value=k;s.dispatchEvent(new Event("change"))};tiles.appendChild(b)});
+const quick=document.createElement("div");quick.className="quick";q.after(quick);
+function renderQuick(){
+const x=cur(),set=new Set([x.min]);
+[100,500,1000,5000,10000,50000,100000,1000000].forEach(n=>{if(n>x.min&&n<=x.max)set.add(n)});
+quick.innerHTML="";[...set].slice(0,5).forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n.toLocaleString("en-IN");b.onclick=()=>{q.value=n;q.dispatchEvent(new Event("input"))};quick.appendChild(b)})}
+function mirror(){
+$("sSvc").textContent=s.value;$("sPack").textContent=cur().n;$("sQty").textContent=q.value.trim()||"–";$("barTotal").textContent=$("total").textContent;
+tiles.querySelectorAll(".tile").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===s.value))}
+s.addEventListener("change",()=>{renderQuick();mirror()});p.addEventListener("change",()=>{renderQuick();mirror()});q.addEventListener("input",mirror);renderQuick();mirror();
+[$("link"),q].forEach(el=>el.addEventListener("input",()=>el.removeAttribute("aria-invalid")));
+$("go").addEventListener("click",()=>{
+const m=$("msg").textContent;$("link").toggleAttribute("aria-invalid",/link/i.test(m));q.toggleAttribute("aria-invalid",/Quantity/.test(m));
+if(!m){const t=$("go").textContent;$("go").textContent="Opening WhatsApp…";setTimeout(()=>$("go").textContent=t,2500)}});
+$("barGo").onclick=()=>document.querySelector(".summary").scrollIntoView({behavior:"smooth",block:"center"});
+if("IntersectionObserver"in window)new IntersectionObserver(e=>bar.classList.toggle("off",e[0].isIntersecting)).observe(document.querySelector(".summary"));
+const sb=$("searchbar"),f=$("find");
+[$("t1"),$("t2")].forEach(t=>t.addEventListener("click",()=>{const pr=t.id==="t2";sb.hidden=!pr;bar.style.display=pr?"none":""}));
+f.addEventListener("input",()=>{
+const v=f.value.trim().toLowerCase();let any=false;
+$("p2").querySelectorAll(".list").forEach(l=>{let n=0;const cat=l.querySelector("h3").textContent.toLowerCase().includes(v);
+l.querySelectorAll("li").forEach(li=>{const on=!v||cat||li.textContent.toLowerCase().includes(v);li.hidden=!on;if(on)n++});l.hidden=!n;if(n)any=true});
+let e=$("none");if(!any){if(!e){e=document.createElement("p");e.id="none";e.className="empty";e.textContent="No packages match your search.";$("p2").after(e)}}else if(e)e.remove()});
+})();
 </script>
 </body>
 </html>
